@@ -77,7 +77,7 @@ export function LoginScreen({
         <div className="space-y-2.5">
           <BrandLogo size="lg" />
           <p className="text-base sm:text-lg font-medium text-zinc-600 dark:text-zinc-300 tracking-tight">
-            몸의 스위치를 켜다
+            몸의 스위치를 키다
           </p>
         </div>
 
