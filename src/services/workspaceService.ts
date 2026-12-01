@@ -1,3 +1,4 @@
+import { FirebaseError } from 'firebase/app';
 import {
   doc,
   getDoc,
@@ -225,8 +226,13 @@ export async function joinWorkspaceAsMember(params: {
     }
   } catch (error) {
     // If permission denied on getDoc because member isn't in access yet, continue to create access
-    const msg = error instanceof Error ? error.message : String(error);
-    if (!msg.includes('permission-denied') && !msg.includes('PERMISSION_DENIED')) {
+    const isPermissionDenied =
+      (error instanceof FirebaseError && error.code === 'permission-denied') ||
+      (error instanceof Error &&
+        (error.message.includes('permission-denied') ||
+          error.message.includes('PERMISSION_DENIED') ||
+          error.message.includes('Missing or insufficient permissions')));
+    if (!isPermissionDenied) {
       handleFirestoreError(error, OperationType.GET, `workspaces/${code}`);
     }
   }
